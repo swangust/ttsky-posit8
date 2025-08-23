@@ -25,7 +25,7 @@ module round(
     input  wire [11:0] FRAC_IN,
     input  wire SIGN,
 
-    output reg [7:0] POSIT_OUT
+    output wire [7:0] POSIT_OUT
     );
 
     /** -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
