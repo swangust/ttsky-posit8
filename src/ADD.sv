@@ -31,14 +31,14 @@ module ADD
 );
 
 generate
-    if (TYPE == "RCA") begin : A
+    if (TYPE == "RCA") begin : G_RCA
         RCA #(.WIDTH(WIDTH), .ADD1(ADD1), .C(0)) RCA_0 (.A(A), .B(B), .SUM(SUM), .C_OUT(C));
-    end else if (TYPE == "SQRTCSA") begin : B
+    end else if (TYPE == "SQRTCSA") begin : G_CSA
         SQRTCSA #(.WIDTH(WIDTH)) SQRTCSA_0 (.A(A), .B(B), .SUM(SUM), .C_OUT(C));
-    end else if (TYPE == "SQRTCSA2") begin : C
+    end else if (TYPE == "SQRTCSA2") begin : G_CSA_B
         // This version uses vivado default "+" instead of RCA. Possible FPGA optimization
         SQRTCSA2 #(.WIDTH(WIDTH)) SQRTCSA_0 (.A(A), .B(B), .SUM(SUM), .C_OUT(C)); 
-    end else begin : D
+    end else begin : G_DEF
         wire [WIDTH:0] sum_extended;
         
         assign sum_extended = A+B;

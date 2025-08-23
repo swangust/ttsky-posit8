@@ -44,9 +44,9 @@ module rescale(
     wire [10:0] frac_pos; 
 
     generate
-        if(USE_CONST) begin : A1
+        if(USE_CONST) begin : G_C1A
             assign frac_pos = S ? (~FRAC_IN[10:0]) + 1 : FRAC_IN[10:0]; // P=[2sCOMP, MUX1]
-        end else begin : A0
+        end else begin : G_C0A
             wire [10:0] frac_comp;
             ADD #(.WIDTH(11), .TYPE("RCA"), .ADD1(1)) posit_comp (.A(~(FRAC_IN[10:0])), .B(11'd1), .SUM(frac_comp), .C()); // P=[2sCOMP]
             assign frac_pos = S ? frac_comp : FRAC_IN[10:0];                                                               // P=[2sCOMP, MUX1]
@@ -136,11 +136,11 @@ module rescale(
     wire [3:0] scale_1;
     
     generate
-        if(USE_CONST) begin : B1
+        if(USE_CONST) begin : G_C1B
             assign scale_quarter2 = SCALE_IN[3:1] + 3'b111; // P=[ADD3]
             assign scale_quarter4 = SCALE_IN[3:1] + 3'b110; // P=[ADD3]
             assign scale_quarter6 = SCALE_IN[3:1] + 3'b101; // P=[ADD3]
-        end else begin : B0
+        end else begin : G_C0B
             ADD #(.WIDTH(3), .TYPE("RCA")) sub_scale2 (.A(SCALE_IN[3:1]), .B(3'b111), .SUM(scale_quarter2), .C()); // -2, P=[ADD3]
             ADD #(.WIDTH(3), .TYPE("RCA")) sub_scale4 (.A(SCALE_IN[3:1]), .B(3'b110), .SUM(scale_quarter4), .C()); // -4, P=[ADD3]
             ADD #(.WIDTH(3), .TYPE("RCA")) sub_scale6 (.A(SCALE_IN[3:1]), .B(3'b101), .SUM(scale_quarter6), .C()); // -6, P=[ADD3]
@@ -176,9 +176,9 @@ module rescale(
      * -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
 
     generate
-        if(USE_CONST) begin : C1
+        if(USE_CONST) begin : G_C1C
             assign SCALE_OUT = msb_0 ? scale_1+1 : scale_1; // P=[2sCOMP, MUX1, OR4, MUX1, MUX2, ADD4, MUX1]
-        end else begin : C0
+        end else begin : G_C0C
             wire [3:0] scale_eighth;
             ADD #(.WIDTH(4), .TYPE("RCA"), .ADD1(1)) add_one (.A(scale_1), .B(4'b0001), .SUM(scale_eighth), .C()); // P=[2sCOMP, MUX1, OR4, MUX1, MUX2, ADD4]
             assign SCALE_OUT = msb_0 ? scale_eighth : scale_1;                                                    // P=[2sCOMP, MUX1, OR4, MUX1, MUX2, ADD4, MUX1]

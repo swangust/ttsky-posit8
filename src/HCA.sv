@@ -27,17 +27,17 @@ module HCA #(
 );
 
 // if using the skywater pdk
-localparam SKY130 = 0;
+localparam SKY130 = 1;
 
 generate
-    if(C==0) begin : C0
-        if(SKY130) begin : SKY
+    if(C==0) begin : G_0C
+        if(SKY130) begin : G_SKY
             sky130_fd_sc_hd__ha_1 ha (.A(A), .B(B), .SUM(SUM), .COUT(C_OUT));
-        end else begin : RTL
+        end else begin : G_RTL
             assign SUM   = A ^ B;
             assign C_OUT = A & B;
         end
-    end else begin : C1
+    end else begin : G_1C
         // Note this is a HCA assuming that there is an incoming 1. 
         // I don't think theres a sky130 gate for this, so this is
         // the only option

@@ -33,14 +33,14 @@ wire [WIDTH-1:0] b_inv;
 assign b_inv = ~B; 
 
 generate
-    if (TYPE == "RCA") begin : A0
+    if (TYPE == "RCA") begin : G_RCA
         RCA #(.WIDTH(WIDTH), .C(1)) RCA_0 (.A(A), .B(b_inv), .SUM(SUM), .C_OUT(C));
     // TODO add a CIN for the 2's compliment
     // end else if (TYPE == "SQRTCSA") begin
     //     SQRTCSA #(.WIDTH(WIDTH)) SQRTCSA_0 (.A(A), .B(b_inv), .SUM(SUM), .C_OUT(C)); 
     // end else if (TYPE == "SQRTCSA2") begin
     //     SQRTCSA2 #(.WIDTH(WIDTH)) SQRTCSA_0 (.A(A), .B(b_inv), .SUM(SUM), .C_OUT(C));
-    end else begin : D0
+    end else begin : G_DEF
         wire [WIDTH:0] sum_extended;
         
         assign sum_extended = A+b_inv+1;

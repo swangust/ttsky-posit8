@@ -157,7 +157,7 @@ module round(
          * Note this costs more logic to do, but is faster. Also since its adding constants, it might
          * be less logic than doing 6 RCA.
          * -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
-        if(SPEED) begin : A1
+        if(SPEED) begin : G_SPD
             wire [6:0] frac_sum01;
             wire [6:0] frac_sum02;
             wire [6:0] frac_sum04;
@@ -193,7 +193,7 @@ module round(
                 endcase
             end
 
-        end else begin : A0
+        end else begin : G_SLW
             
             /** -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
              * The following code calculates the alignment of the rounding value assuming that rounding
@@ -245,9 +245,9 @@ module round(
     wire [3:0] scale_rounded;
 
     generate
-        if(USE_CONST) begin : C1
+        if(USE_CONST) begin : G_C1A
             assign scale_rounded =  frac_rounded[5] ? SCALE_IN+1 : SCALE_IN; // P=[ADD6, MUX5, MUX1]
-        end else begin : C0
+        end else begin : G_C0A
             wire [3:0] scale_sum;
             ADD #(.WIDTH(4 ), .TYPE("RCA")) add_scale (.A(SCALE_IN), .B(4'b0001), .SUM(scale_sum), .C()); // P=[ADD4]
             assign scale_rounded =  frac_rounded[5] ? scale_sum : SCALE_IN;                               // P=[ADD6, MUX5, MUX1]
@@ -301,9 +301,9 @@ module round(
      * -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
     
     generate
-        if(USE_CONST) begin : D1
+        if(USE_CONST) begin : G_C1B
             assign POSIT_OUT = SIGN ? (~posit_w)+1 : posit_w; // P=[ADD6, MUX5, MUX1, MUX4, 2'sCOMP, MUX1]
-        end else begin : D0
+        end else begin : G_C0B
             wire [7:0] posit_c;
             ADD #(.WIDTH(8), .TYPE("RCA"), .ADD1(1)) posit_comp (.A(~posit_w), .B(8'd1), .SUM(posit_c), .C());// P=[ADD6, MUX5, MUX1, MUX4, 2'sCOMP]
             assign POSIT_OUT = SIGN ? posit_c : posit_w;                                                      // P=[ADD6, MUX5, MUX1, MUX4, 2'sCOMP, MUX1]

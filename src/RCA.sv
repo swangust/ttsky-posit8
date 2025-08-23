@@ -34,21 +34,21 @@ module RCA
 wire [WIDTH-1:0] c_stage;
 
 generate
-    if(ADD1) begin : A0
+    if(ADD1) begin : G_0_C
         assign SUM[0]     = ~A[0];
         assign c_stage[0] =  A[0];
-    end else begin : B0
+    end else begin : G_0_HCA
        HCA #(C) hca_stage_0(.A(A[0]), .B(B[0]), .SUM(SUM[0]), .C_OUT(c_stage[0]));
     end
 endgenerate
 
 generate
-    if(ADD1) begin : H0
+    if(ADD1) begin : G_N_C
         /** Generate HCA for all stages since inputs should all be 0 */
         for(genvar i = 1; i < WIDTH; i++) begin : SN
             HCA hca_stage_n(.A(A[i]), .B(c_stage[i-1]), .SUM(SUM[i]), .C_OUT(c_stage[i]));
         end
-    end else begin : F0
+    end else begin : G_N_FCA
         /** Generate FCA for all stages beyond the first stage. Note, this is using the c_value
          *  from the previous stage as C_IN. */
         for(genvar i = 1; i < WIDTH; i++) begin : SN
