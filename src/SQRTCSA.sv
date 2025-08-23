@@ -27,14 +27,21 @@ module SQRTCSA
     output wire [WIDTH-1:0] SUM  ,
     output wire             C_OUT
 );
-wire [7:0] c_stage;
+wire c_stage_0;
+wire c_stage_1;
+wire c_stage_2;
+wire c_stage_3;
+wire c_stage_4;
+wire c_stage_5;
+wire c_stage_6;
+wire c_stage_7;
 
 /** -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=
  * Stage 0 of SQRTCSA
  * P=[HA,FCA]
 -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
 
-RCA #(.WIDTH(2), .C(0)) RCA_STAGE_0 (.A(A[1:0]), .B(B[1:0]), .SUM(SUM[1:0]), .C_OUT(c_stage[0]));
+RCA #(.WIDTH(2), .C(0)) RCA_STAGE_0 (.A(A[1:0]), .B(B[1:0]), .SUM(SUM[1:0]), .C_OUT(c_stage_0));
 
 generate
 
@@ -54,8 +61,8 @@ if (WIDTH > 2) begin : S1
         RCA #(.WIDTH(2), .C(0)) RCA_A_0 (.A(A[3:2]), .B(B[3:2]), .SUM(sum_stage_1_0), .C_OUT(c_stage_1_0));
         RCA #(.WIDTH(2), .C(1)) RCA_B_0 (.A(A[3:2]), .B(B[3:2]), .SUM(sum_stage_1_1), .C_OUT(c_stage_1_1));
 
-        assign SUM[3:2]   = c_stage[0] ? sum_stage_1_1 : sum_stage_1_0;
-        assign c_stage[1] = c_stage[0] ?   c_stage_1_1 :   c_stage_1_0;
+        assign SUM[3:2]  = c_stage_0 ? sum_stage_1_1 : sum_stage_1_0;
+        assign c_stage_1 = c_stage_0 ?   c_stage_1_1 :   c_stage_1_0;
 
     end else begin : W0
 
@@ -67,8 +74,8 @@ if (WIDTH > 2) begin : S1
         RCA #(.WIDTH(WIDTH-2), .C(0)) RCA_A_0 (.A(A[WIDTH-1:2]), .B(B[WIDTH-1:2]), .SUM(sum_stage_1_0), .C_OUT(c_stage_1_0));
         RCA #(.WIDTH(WIDTH-2), .C(1)) RCA_B_0 (.A(A[WIDTH-1:2]), .B(B[WIDTH-1:2]), .SUM(sum_stage_1_1), .C_OUT(c_stage_1_1));
 
-        assign SUM[WIDTH-1:2] = c_stage[0] ? sum_stage_1_1 : sum_stage_1_0;
-        assign C_OUT          = c_stage[0] ?   c_stage_1_1 :   c_stage_1_0;
+        assign SUM[WIDTH-1:2] = c_stage_0 ? sum_stage_1_1 : sum_stage_1_0;
+        assign C_OUT          = c_stage_0 ?   c_stage_1_1 :   c_stage_1_0;
     end
 end
 
@@ -89,8 +96,8 @@ if (WIDTH > 4) begin : S2
         RCA #(.WIDTH(3), .C(0)) RCA_A_1 (.A(A[6:4]), .B(B[6:4]), .SUM(sum_stage_2_0), .C_OUT(c_stage_2_0));
         RCA #(.WIDTH(3), .C(1)) RCA_B_1 (.A(A[6:4]), .B(B[6:4]), .SUM(sum_stage_2_1), .C_OUT(c_stage_2_1));
 
-        assign SUM[6:4]   = c_stage[1] ? sum_stage_2_1 : sum_stage_2_0;
-        assign c_stage[2] = c_stage[1] ?   c_stage_2_1 :   c_stage_2_0;
+        assign SUM[6:4]  = c_stage_1 ? sum_stage_2_1 : sum_stage_2_0;
+        assign c_stage_2 = c_stage_1 ?   c_stage_2_1 :   c_stage_2_0;
 
     end else begin : W0
 
@@ -102,8 +109,8 @@ if (WIDTH > 4) begin : S2
         RCA #(.WIDTH(WIDTH-4), .C(0)) RCA_A_1 (.A(A[WIDTH-1:4]), .B(B[WIDTH-1:4]), .SUM(sum_stage_2_0), .C_OUT(c_stage_2_0));
         RCA #(.WIDTH(WIDTH-4), .C(1)) RCA_B_1 (.A(A[WIDTH-1:4]), .B(B[WIDTH-1:4]), .SUM(sum_stage_2_1), .C_OUT(c_stage_2_1));
 
-        assign SUM[WIDTH-1:4] = c_stage[1] ? sum_stage_2_1 : sum_stage_2_0;
-        assign C_OUT          = c_stage[1] ?   c_stage_2_1 :   c_stage_2_0;
+        assign SUM[WIDTH-1:4] = c_stage_1 ? sum_stage_2_1 : sum_stage_2_0;
+        assign C_OUT          = c_stage_1 ?   c_stage_2_1 :   c_stage_2_0;
 
     end
 end
@@ -125,8 +132,8 @@ if (WIDTH > 7) begin : S3
         RCA #(.WIDTH(4), .C(0)) RCA_A_2 (.A(A[10:7]), .B(B[10:7]), .SUM(sum_stage_3_0), .C_OUT(c_stage_3_0));
         RCA #(.WIDTH(4), .C(1)) RCA_B_2 (.A(A[10:7]), .B(B[10:7]), .SUM(sum_stage_3_1), .C_OUT(c_stage_3_1));
 
-        assign SUM[10:7]   = c_stage[2] ? sum_stage_3_1 : sum_stage_3_0;
-        assign c_stage[3] = c_stage[2] ?   c_stage_3_1 :   c_stage_3_0;
+        assign SUM[10:7] = c_stage_2 ? sum_stage_3_1 : sum_stage_3_0;
+        assign c_stage_3 = c_stage_2 ?   c_stage_3_1 :   c_stage_3_0;
 
     end else begin : W0
 
@@ -138,8 +145,8 @@ if (WIDTH > 7) begin : S3
         RCA #(.WIDTH(WIDTH-7), .C(0)) RCA_A_2 (.A(A[WIDTH-1:7]), .B(B[WIDTH-1:7]), .SUM(sum_stage_3_0), .C_OUT(c_stage_3_0));
         RCA #(.WIDTH(WIDTH-7), .C(1)) RCA_B_2 (.A(A[WIDTH-1:7]), .B(B[WIDTH-1:7]), .SUM(sum_stage_3_1), .C_OUT(c_stage_3_1));
 
-        assign SUM[WIDTH-1:7] = c_stage[2] ? sum_stage_3_1 : sum_stage_3_0;
-        assign C_OUT          = c_stage[2] ?   c_stage_3_1 :   c_stage_3_0;
+        assign SUM[WIDTH-1:7] = c_stage_2 ? sum_stage_3_1 : sum_stage_3_0;
+        assign C_OUT          = c_stage_2 ?   c_stage_3_1 :   c_stage_3_0;
     end
 end
 
@@ -160,8 +167,8 @@ if (WIDTH > 11) begin : S4
         RCA #(.WIDTH(5), .C(0)) RCA_A_3 (.A(A[15:11]), .B(B[15:11]), .SUM(sum_stage_4_0), .C_OUT(c_stage_4_0));
         RCA #(.WIDTH(5), .C(1)) RCA_B_3 (.A(A[15:11]), .B(B[15:11]), .SUM(sum_stage_4_1), .C_OUT(c_stage_4_1));
 
-        assign SUM[15:11]   = c_stage[3] ? sum_stage_4_1 : sum_stage_4_0;
-        assign c_stage[4] = c_stage[3] ?   c_stage_4_1 :   c_stage_4_0;
+        assign SUM[15:11] = c_stage_3 ? sum_stage_4_1 : sum_stage_4_0;
+        assign c_stage_4  = c_stage_3 ?   c_stage_4_1 :   c_stage_4_0;
 
     end else begin : W0
 
@@ -173,8 +180,8 @@ if (WIDTH > 11) begin : S4
         RCA #(.WIDTH(WIDTH-11), .C(0)) RCA_A_3 (.A(A[WIDTH-1:11]), .B(B[WIDTH-1:11]), .SUM(sum_stage_4_0), .C_OUT(c_stage_4_0));
         RCA #(.WIDTH(WIDTH-11), .C(1)) RCA_B_3 (.A(A[WIDTH-1:11]), .B(B[WIDTH-1:11]), .SUM(sum_stage_4_1), .C_OUT(c_stage_4_1));
 
-        assign SUM[WIDTH-1:11] = c_stage[3] ? sum_stage_4_1 : sum_stage_4_0;
-        assign C_OUT           = c_stage[3] ?   c_stage_4_1 :   c_stage_4_0;
+        assign SUM[WIDTH-1:11] = c_stage_3 ? sum_stage_4_1 : sum_stage_4_0;
+        assign C_OUT           = c_stage_3 ?   c_stage_4_1 :   c_stage_4_0;
     end
 end
 
@@ -195,8 +202,8 @@ if (WIDTH > 16) begin : S5
         RCA #(.WIDTH(6), .C(0)) RCA_A_4 (.A(A[21:16]), .B(B[21:16]), .SUM(sum_stage_5_0), .C_OUT(c_stage_5_0));
         RCA #(.WIDTH(6), .C(1)) RCA_B_4 (.A(A[21:16]), .B(B[21:16]), .SUM(sum_stage_5_1), .C_OUT(c_stage_5_1));
 
-        assign SUM[21:16] = c_stage[4] ? sum_stage_5_1 : sum_stage_5_0;
-        assign c_stage[5] = c_stage[4] ?   c_stage_5_1 :   c_stage_5_0;
+        assign SUM[21:16] = c_stage_4 ? sum_stage_5_1 : sum_stage_5_0;
+        assign c_stage_5  = c_stage_4 ?   c_stage_5_1 :   c_stage_5_0;
 
     end else begin : W0
 
@@ -208,8 +215,8 @@ if (WIDTH > 16) begin : S5
         RCA #(.WIDTH(WIDTH-16), .C(0)) RCA_A_4 (.A(A[WIDTH-1:16]), .B(B[WIDTH-1:16]), .SUM(sum_stage_5_0), .C_OUT(c_stage_5_0));
         RCA #(.WIDTH(WIDTH-16), .C(1)) RCA_B_4 (.A(A[WIDTH-1:16]), .B(B[WIDTH-1:16]), .SUM(sum_stage_5_1), .C_OUT(c_stage_5_1));
 
-        assign SUM[WIDTH-1:16] = c_stage[4] ? sum_stage_5_1 : sum_stage_5_0;
-        assign C_OUT           = c_stage[4] ?   c_stage_5_1 :   c_stage_5_0;
+        assign SUM[WIDTH-1:16] = c_stage_4 ? sum_stage_5_1 : sum_stage_5_0;
+        assign C_OUT           = c_stage_4 ?   c_stage_5_1 :   c_stage_5_0;
     end
 end
 
@@ -230,8 +237,8 @@ if (WIDTH > 22) begin : S6
         RCA #(.WIDTH(7), .C(0)) RCA_A_5 (.A(A[28:22]), .B(B[28:22]), .SUM(sum_stage_6_0), .C_OUT(c_stage_6_0));
         RCA #(.WIDTH(7), .C(1)) RCA_B_5 (.A(A[28:22]), .B(B[28:22]), .SUM(sum_stage_6_1), .C_OUT(c_stage_6_1));
 
-        assign SUM[28:22] = c_stage[5] ? sum_stage_6_1 : sum_stage_6_0;
-        assign c_stage[6] = c_stage[5] ?   c_stage_6_1 :   c_stage_6_0;
+        assign SUM[28:22] = c_stage_5 ? sum_stage_6_1 : sum_stage_6_0;
+        assign c_stage_6 = c_stage_5 ?   c_stage_6_1 :   c_stage_6_0;
 
     end else begin : W0
 
@@ -243,8 +250,8 @@ if (WIDTH > 22) begin : S6
         RCA #(.WIDTH(WIDTH-22), .C(0)) RCA_A_5 (.A(A[WIDTH-1:22]), .B(B[WIDTH-1:22]), .SUM(sum_stage_6_0), .C_OUT(c_stage_6_0));
         RCA #(.WIDTH(WIDTH-22), .C(1)) RCA_B_5 (.A(A[WIDTH-1:22]), .B(B[WIDTH-1:22]), .SUM(sum_stage_6_1), .C_OUT(c_stage_6_1));
 
-        assign SUM[WIDTH-1:22] = c_stage[5] ? sum_stage_6_1 : sum_stage_6_0;
-        assign C_OUT           = c_stage[5] ?   c_stage_6_1 :   c_stage_6_0;
+        assign SUM[WIDTH-1:22] = c_stage_5 ? sum_stage_6_1 : sum_stage_6_0;
+        assign C_OUT           = c_stage_5 ?   c_stage_6_1 :   c_stage_6_0;
     end
 end
 
@@ -265,8 +272,8 @@ if (WIDTH > 29) begin : S7
         RCA #(.WIDTH(8), .C(0)) RCA_A_6 (.A(A[36:29]), .B(B[36:29]), .SUM(sum_stage_7_0), .C_OUT(c_stage_7_0));
         RCA #(.WIDTH(8), .C(1)) RCA_B_6 (.A(A[36:29]), .B(B[36:29]), .SUM(sum_stage_7_1), .C_OUT(c_stage_7_1));
 
-        assign SUM[36:29] = c_stage[6] ? sum_stage_7_1 : sum_stage_7_0;
-        assign c_stage[7] = c_stage[6] ?   c_stage_7_1 :   c_stage_7_0;
+        assign SUM[36:29] = c_stage_6 ? sum_stage_7_1 : sum_stage_7_0;
+        assign c_stage_7  = c_stage_6 ?   c_stage_7_1 :   c_stage_7_0;
 
     end else begin : W0
 
@@ -278,8 +285,8 @@ if (WIDTH > 29) begin : S7
         RCA #(.WIDTH(WIDTH-29), .C(0)) RCA_A_6 (.A(A[WIDTH-1:29]), .B(B[WIDTH-1:29]), .SUM(sum_stage_7_0), .C_OUT(c_stage_7_0));
         RCA #(.WIDTH(WIDTH-29), .C(1)) RCA_B_6 (.A(A[WIDTH-1:29]), .B(B[WIDTH-1:29]), .SUM(sum_stage_7_1), .C_OUT(c_stage_7_1));
 
-        assign SUM[WIDTH-1:29] = c_stage[6] ? sum_stage_7_1 : sum_stage_7_0;
-        assign C_OUT           = c_stage[6] ?   c_stage_7_1 :   c_stage_7_0;
+        assign SUM[WIDTH-1:29] = c_stage_6 ? sum_stage_7_1 : sum_stage_7_0;
+        assign C_OUT           = c_stage_6 ?   c_stage_7_1 :   c_stage_7_0;
     end
 end
 
