@@ -29,12 +29,12 @@ module FCA
 );
 
 // if using the skywater pdk
-localparam SKY130 = 1;
+localparam SKY130 = 0;
 
 generate
-    if(SKY130) begin
+    if(SKY130) begin : SKY
         sky130_fd_sc_hd__fa_1 fa (.A(A), .B(B), .CIN(C_IN), .SUM(SUM), .COUT(C_OUT));
-    end else begin
+    end else begin : RTL
         /* Stage 1 */
         wire a_xor_b;
         wire a_and_b;

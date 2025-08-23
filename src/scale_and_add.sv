@@ -29,7 +29,8 @@ module scale_and_add #(
     output wire [ 3:0] SCALE_C,
     output wire [11:0] FRAC_C
     );
-generate if(SPEED) begin
+generate 
+if(SPEED) begin : A1
     /** -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
      * Calculate everything assuming A is greater than B. This cost more logic but is a shorter
      * critical path
@@ -65,7 +66,7 @@ generate if(SPEED) begin
     assign SCALE_C = a_gt_b ? SCALE_A    : SCALE_B;    // P=[GT, MUX1]
     assign FRAC_C  = a_gt_b ? frac_sum_a : frac_sum_b; // P=[SUB4, SHIFT4, ADD12, MUX1], [SUB4, SHIFT4, ADD12] > [GT, MUX1]
 
-end else begin
+end else begin : A0
 
     /** -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
      * First version of the code which uses less logic but is slower

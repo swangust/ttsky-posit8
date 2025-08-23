@@ -134,42 +134,6 @@ module round(
 
     assign grs_bit = (guard & round) | (round & sticky);// P=[MUX4, AND, OR]
 
-    /** -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
-     * The following code calculates the alignment of the rounding value assuming that rounding
-     * will occour. A 1 bit should be placed at the LSB of the representable fraction.
-     * Example : if you have the number 2.2 unsigned FXP number and you wanted to represent it as
-     * a 3 bit unsigned integer, the bits would be [XG.RS]. In this example 2.5=10.10, would not 
-     * be rounded, 2.5 + 0 = 10.10 + 00.00 = 2.5. However, 2.75=10.11 would be rounded 2.5 + 1 = 
-     * 10.11 + 01.00 = 11.11 = 3.75 (and then truncated down to 3).
-     * 
-     * TODO might be possible to do a 2's compliment and a 3bit shift. might be bettter than 4 mux
-     * -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
-    generate
-        if(SPEED == 0) begin
-            reg  [5:0] grs_mid;
-
-            always_comb begin : gen_grs_value  // P=[MUX4] 
-                case(SCALE_IN)
-                    4'h0 : grs_mid = 6'h01; //  0, P = SRR8.7654
-                    4'h1 : grs_mid = 6'h02; //  1, P = SRRR.8765
-                    4'h2 : grs_mid = 6'h04; //  2, P = SRRR.R876
-                    4'h3 : grs_mid = 6'h08; //  3, P = SRRR.RR87
-                    4'h4 : grs_mid = 6'h10; //  4, P = SRRR.RRR8
-                    4'h5 : grs_mid = 6'h20; //  5, P = SRRR.RRRR
-                    4'h6 : grs_mid = 6'h00; //  6, P = 0111.1111
-                    4'h7 : grs_mid = 6'h00; //  7, P = 0111.1111
-                    4'h8 : grs_mid = 6'h00; //  8, P = 0000.0000
-                    4'h9 : grs_mid = 6'h00; // -7, P = 0000.0001
-                    4'hA : grs_mid = 6'h20; // -6, P = SRRR.RRRR
-                    4'hB : grs_mid = 6'h10; // -5, P = SRRR.RRR8
-                    4'hC : grs_mid = 6'h08; // -4, P = SRRR.RR87
-                    4'hD : grs_mid = 6'h04; // -3, P = SRRR.R876
-                    4'hE : grs_mid = 6'h02; // -2, P = SRRR.8765
-                    4'hF : grs_mid = 6'h01; // -1, P = SRR8.7654
-                endcase
-            end
-        end
-    endgenerate
 
 
 
@@ -193,7 +157,7 @@ module round(
          * Note this costs more logic to do, but is faster. Also since its adding constants, it might
          * be less logic than doing 6 RCA.
          * -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
-        if(SPEED) begin
+        if(SPEED) begin : A1
             wire [6:0] frac_sum01;
             wire [6:0] frac_sum02;
             wire [6:0] frac_sum04;
@@ -210,32 +174,65 @@ module round(
             
             always_comb begin : gen_grs_value // P=[ADD6, MUX5] Note, [ADD6]>[MUX4, AND, OR]
                 case(SCALE_IN)
-                    4'h0 : frac_rounded = grs_bit ? frac_sum01[6:1] : FRAC_IN[8:4]; //  0, P = SRR8.7654
-                    4'h1 : frac_rounded = grs_bit ? frac_sum02[6:1] : FRAC_IN[8:4]; //  1, P = SRRR.8765
-                    4'h2 : frac_rounded = grs_bit ? frac_sum04[6:1] : FRAC_IN[8:4]; //  2, P = SRRR.R876
-                    4'h3 : frac_rounded = grs_bit ? frac_sum08[6:1] : FRAC_IN[8:4]; //  3, P = SRRR.RR87
-                    4'h4 : frac_rounded = grs_bit ? frac_sum10[6:1] : FRAC_IN[8:4]; //  4, P = SRRR.RRR8
-                    4'h5 : frac_rounded = grs_bit ? frac_sum20[6:1] : FRAC_IN[8:4]; //  5, P = SRRR.RRRR
-                    4'h6 : frac_rounded =                             FRAC_IN[8:4]; //  6, P = 0111.1111
-                    4'h7 : frac_rounded =                             FRAC_IN[8:4]; //  7, P = 0111.1111
-                    4'h8 : frac_rounded =                             FRAC_IN[8:4]; //  8, P = 0000.0000
-                    4'h9 : frac_rounded =                             FRAC_IN[8:4]; // -7, P = 0000.0001
-                    4'hA : frac_rounded = grs_bit ? frac_sum20[6:1] : FRAC_IN[8:4]; // -6, P = SRRR.RRRR
-                    4'hB : frac_rounded = grs_bit ? frac_sum10[6:1] : FRAC_IN[8:4]; // -5, P = SRRR.RRR8
-                    4'hC : frac_rounded = grs_bit ? frac_sum08[6:1] : FRAC_IN[8:4]; // -4, P = SRRR.RR87
-                    4'hD : frac_rounded = grs_bit ? frac_sum04[6:1] : FRAC_IN[8:4]; // -3, P = SRRR.R876
-                    4'hE : frac_rounded = grs_bit ? frac_sum02[6:1] : FRAC_IN[8:4]; // -2, P = SRRR.8765
-                    4'hF : frac_rounded = grs_bit ? frac_sum01[6:1] : FRAC_IN[8:4]; // -1, P = SRR8.7654
+                    4'h0 : frac_rounded = grs_bit ? frac_sum01[6:1] : {1'b0, FRAC_IN[8:4]}; //  0, P = SRR8.7654
+                    4'h1 : frac_rounded = grs_bit ? frac_sum02[6:1] : {1'b0, FRAC_IN[8:4]}; //  1, P = SRRR.8765
+                    4'h2 : frac_rounded = grs_bit ? frac_sum04[6:1] : {1'b0, FRAC_IN[8:4]}; //  2, P = SRRR.R876
+                    4'h3 : frac_rounded = grs_bit ? frac_sum08[6:1] : {1'b0, FRAC_IN[8:4]}; //  3, P = SRRR.RR87
+                    4'h4 : frac_rounded = grs_bit ? frac_sum10[6:1] : {1'b0, FRAC_IN[8:4]}; //  4, P = SRRR.RRR8
+                    4'h5 : frac_rounded = grs_bit ? frac_sum20[6:1] : {1'b0, FRAC_IN[8:4]}; //  5, P = SRRR.RRRR
+                    4'h6 : frac_rounded =                             {1'b0, FRAC_IN[8:4]}; //  6, P = 0111.1111
+                    4'h7 : frac_rounded =                             {1'b0, FRAC_IN[8:4]}; //  7, P = 0111.1111
+                    4'h8 : frac_rounded =                             {1'b0, FRAC_IN[8:4]}; //  8, P = 0000.0000
+                    4'h9 : frac_rounded =                             {1'b0, FRAC_IN[8:4]}; // -7, P = 0000.0001
+                    4'hA : frac_rounded = grs_bit ? frac_sum20[6:1] : {1'b0, FRAC_IN[8:4]}; // -6, P = SRRR.RRRR
+                    4'hB : frac_rounded = grs_bit ? frac_sum10[6:1] : {1'b0, FRAC_IN[8:4]}; // -5, P = SRRR.RRR8
+                    4'hC : frac_rounded = grs_bit ? frac_sum08[6:1] : {1'b0, FRAC_IN[8:4]}; // -4, P = SRRR.RR87
+                    4'hD : frac_rounded = grs_bit ? frac_sum04[6:1] : {1'b0, FRAC_IN[8:4]}; // -3, P = SRRR.R876
+                    4'hE : frac_rounded = grs_bit ? frac_sum02[6:1] : {1'b0, FRAC_IN[8:4]}; // -2, P = SRRR.8765
+                    4'hF : frac_rounded = grs_bit ? frac_sum01[6:1] : {1'b0, FRAC_IN[8:4]}; // -1, P = SRR8.7654
                 endcase
             end
 
-        end else begin
+        end else begin : A0
+            
+            /** -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-
+             * The following code calculates the alignment of the rounding value assuming that rounding
+             * will occour. A 1 bit should be placed at the LSB of the representable fraction.
+             * Example : if you have the number 2.2 unsigned FXP number and you wanted to represent it as
+             * a 3 bit unsigned integer, the bits would be [XG.RS]. In this example 2.5=10.10, would not 
+             * be rounded, 2.5 + 0 = 10.10 + 00.00 = 2.5. However, 2.75=10.11 would be rounded 2.5 + 1 = 
+             * 10.11 + 01.00 = 11.11 = 3.75 (and then truncated down to 3).
+             * 
+             * TODO might be possible to do a 2's compliment and a 3bit shift. might be bettter than 4 mux
+             * -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
+            reg  [5:0] grs_mid;
+
+            always_comb begin : gen_grs_value  // P=[MUX4] 
+                case(SCALE_IN)
+                    4'h0 : grs_mid = 6'h01; //  0, P = SRR8.7654
+                    4'h1 : grs_mid = 6'h02; //  1, P = SRRR.8765
+                    4'h2 : grs_mid = 6'h04; //  2, P = SRRR.R876
+                    4'h3 : grs_mid = 6'h08; //  3, P = SRRR.RR87
+                    4'h4 : grs_mid = 6'h10; //  4, P = SRRR.RRR8
+                    4'h5 : grs_mid = 6'h20; //  5, P = SRRR.RRRR
+                    4'h6 : grs_mid = 6'h00; //  6, P = 0111.1111
+                    4'h7 : grs_mid = 6'h00; //  7, P = 0111.1111
+                    4'h8 : grs_mid = 6'h00; //  8, P = 0000.0000
+                    4'h9 : grs_mid = 6'h00; // -7, P = 0000.0001
+                    4'hA : grs_mid = 6'h20; // -6, P = SRRR.RRRR
+                    4'hB : grs_mid = 6'h10; // -5, P = SRRR.RRR8
+                    4'hC : grs_mid = 6'h08; // -4, P = SRRR.RR87
+                    4'hD : grs_mid = 6'h04; // -3, P = SRRR.R876
+                    4'hE : grs_mid = 6'h02; // -2, P = SRRR.8765
+                    4'hF : grs_mid = 6'h01; // -1, P = SRR8.7654
+                endcase
+            end
 
             wire [6:0] frac_sum;
 
             ADD #(.WIDTH(6), .TYPE("RCA")) add_round (.A(FRAC_IN[8:3]), .B(grs_mid), .SUM(frac_sum[5:0]), .C(frac_sum[6])); // P=[MUX4, ADD6]
             
-            assign frac_rounded = grs_bit ? frac_sum[6:1] : FRAC_IN[8:4]; // P=[MUX4, ADD6, MUX1]
+            assign frac_rounded = grs_bit ? frac_sum[6:1] : {1'b0, FRAC_IN[8:4]}; // P=[MUX4, ADD6, MUX1]
 
         end
     endgenerate
@@ -248,9 +245,9 @@ module round(
     wire [3:0] scale_rounded;
 
     generate
-        if(USE_CONST) begin
+        if(USE_CONST) begin : C1
             assign scale_rounded =  frac_rounded[5] ? SCALE_IN+1 : SCALE_IN; // P=[ADD6, MUX5, MUX1]
-        end else begin
+        end else begin : C0
             wire [3:0] scale_sum;
             ADD #(.WIDTH(4 ), .TYPE("RCA")) add_scale (.A(SCALE_IN), .B(4'b0001), .SUM(scale_sum), .C()); // P=[ADD4]
             assign scale_rounded =  frac_rounded[5] ? scale_sum : SCALE_IN;                               // P=[ADD6, MUX5, MUX1]
@@ -304,9 +301,9 @@ module round(
      * -=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=-=- */
     
     generate
-        if(USE_CONST) begin
+        if(USE_CONST) begin : D1
             assign POSIT_OUT = SIGN ? (~posit_w)+1 : posit_w; // P=[ADD6, MUX5, MUX1, MUX4, 2'sCOMP, MUX1]
-        end else begin
+        end else begin : D0
             wire [7:0] posit_c;
             ADD #(.WIDTH(8), .TYPE("RCA"), .ADD1(1)) posit_comp (.A(~posit_w), .B(8'd1), .SUM(posit_c), .C());// P=[ADD6, MUX5, MUX1, MUX4, 2'sCOMP]
             assign POSIT_OUT = SIGN ? posit_c : posit_w;                                                      // P=[ADD6, MUX5, MUX1, MUX4, 2'sCOMP, MUX1]

@@ -33,35 +33,29 @@ module RCA
 
 wire [WIDTH-1:0] c_stage;
 
-generate begin : stage_0
-
-    if(ADD1) begin
+generate
+    if(ADD1) begin : A0
         assign SUM[0]     = ~A[0];
         assign c_stage[0] =  A[0];
-    end else begin
+    end else begin : B0
        HCA #(C) hca_stage_0(.A(A[0]), .B(B[0]), .SUM(SUM[0]), .C_OUT(c_stage[0]));
     end
+endgenerate
 
-end endgenerate
-
-generate begin : stage_n
-
-    if(ADD1) begin
-        /** Generate FCA for all stages beyond the first stage. Note, this is using the c_value
-         *  from the previous stage as C_IN. */
-        for(genvar i = 1; i < WIDTH; i++) begin
+generate
+    if(ADD1) begin : H0
+        /** Generate HCA for all stages since inputs should all be 0 */
+        for(genvar i = 1; i < WIDTH; i++) begin : SN
             HCA hca_stage_n(.A(A[i]), .B(c_stage[i-1]), .SUM(SUM[i]), .C_OUT(c_stage[i]));
         end
-    end else begin
+    end else begin : F0
         /** Generate FCA for all stages beyond the first stage. Note, this is using the c_value
          *  from the previous stage as C_IN. */
-        for(genvar i = 1; i < WIDTH; i++) begin
+        for(genvar i = 1; i < WIDTH; i++) begin : SN
             FCA fca_stage_n(.A(A[i]), .B(B[i]), .C_IN(c_stage[i-1]), .SUM(SUM[i]), .C_OUT(c_stage[i]));
         end
     end
-    
-
-end endgenerate
+endgenerate
 
 /* Assign the cout of the RCA to the last c_out of the FCA stages */
 assign C_OUT = c_stage[WIDTH-1];
