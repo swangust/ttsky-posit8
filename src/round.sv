@@ -46,22 +46,22 @@ module round(
 
     always_comb begin : decode_guard // P=[MUX4] 
         case(SCALE_IN)
-            4'h0 : guard <= FRAC_IN[4]; //  0, P = SRR8.7654
-            4'h1 : guard <= FRAC_IN[5]; //  1, P = SRRR.8765
-            4'h2 : guard <= FRAC_IN[6]; //  2, P = SRRR.R876
-            4'h3 : guard <= FRAC_IN[7]; //  3, P = SRRR.RR87
-            4'h4 : guard <= FRAC_IN[8]; //  4, P = SRRR.RRR8
-            4'h5 : guard <= 0         ; //  5, P = SRRR.RRRR
-            4'h6 : guard <= 0         ; //  6, P = 0111.1111
-            4'h7 : guard <= 0         ; //  7, P = 0111.1111
-            4'h8 : guard <= 0         ; //  8, P = 0000.0000
-            4'h9 : guard <= 0         ; // -7, P = 0000.0001
-            4'hA : guard <= 0         ; // -6, P = SRRR.RRRR
-            4'hB : guard <= FRAC_IN[8]; // -5, P = SRRR.RRR8
-            4'hC : guard <= FRAC_IN[7]; // -4, P = SRRR.RR87
-            4'hD : guard <= FRAC_IN[6]; // -3, P = SRRR.R876
-            4'hE : guard <= FRAC_IN[5]; // -2, P = SRRR.8765
-            4'hF : guard <= FRAC_IN[4]; // -1, P = SRR8.7654
+            4'h0 : guard = FRAC_IN[4]; //  0, P = SRR8.7654
+            4'h1 : guard = FRAC_IN[5]; //  1, P = SRRR.8765
+            4'h2 : guard = FRAC_IN[6]; //  2, P = SRRR.R876
+            4'h3 : guard = FRAC_IN[7]; //  3, P = SRRR.RR87
+            4'h4 : guard = FRAC_IN[8]; //  4, P = SRRR.RRR8
+            4'h5 : guard = 0         ; //  5, P = SRRR.RRRR
+            4'h6 : guard = 0         ; //  6, P = 0111.1111
+            4'h7 : guard = 0         ; //  7, P = 0111.1111
+            4'h8 : guard = 0         ; //  8, P = 0000.0000
+            4'h9 : guard = 0         ; // -7, P = 0000.0001
+            4'hA : guard = 0         ; // -6, P = SRRR.RRRR
+            4'hB : guard = FRAC_IN[8]; // -5, P = SRRR.RRR8
+            4'hC : guard = FRAC_IN[7]; // -4, P = SRRR.RR87
+            4'hD : guard = FRAC_IN[6]; // -3, P = SRRR.R876
+            4'hE : guard = FRAC_IN[5]; // -2, P = SRRR.8765
+            4'hF : guard = FRAC_IN[4]; // -1, P = SRR8.7654
         endcase
     end
 
@@ -76,22 +76,22 @@ module round(
 
     always_comb begin : decode_round // P=[MUX4] 
         case(SCALE_IN)
-            4'h0 : round <= FRAC_IN[3]; //  0, P = SRR8.7654
-            4'h1 : round <= FRAC_IN[4]; //  1, P = SRRR.8765
-            4'h2 : round <= FRAC_IN[5]; //  2, P = SRRR.R876
-            4'h3 : round <= FRAC_IN[6]; //  3, P = SRRR.RR87
-            4'h4 : round <= FRAC_IN[7]; //  4, P = SRRR.RRR8
-            4'h5 : round <= FRAC_IN[8]; //  5, P = SRRR.RRRR
-            4'h6 : round <= 0         ; //  6, P = 0111.1111
-            4'h7 : round <= 0         ; //  7, P = 0111.1111
-            4'h8 : round <= 0         ; //  8, P = 0000.0000
-            4'h9 : round <= 0         ; // -7, P = 0000.0001
-            4'hA : round <= FRAC_IN[8]; // -6, P = SRRR.RRRR
-            4'hB : round <= FRAC_IN[7]; // -5, P = SRRR.RRR8
-            4'hC : round <= FRAC_IN[6]; // -4, P = SRRR.RR87
-            4'hD : round <= FRAC_IN[5]; // -3, P = SRRR.R876
-            4'hE : round <= FRAC_IN[4]; // -2, P = SRRR.8765
-            4'hF : round <= FRAC_IN[3]; // -1, P = SRR8.7654
+            4'h0 : round = FRAC_IN[3]; //  0, P = SRR8.7654
+            4'h1 : round = FRAC_IN[4]; //  1, P = SRRR.8765
+            4'h2 : round = FRAC_IN[5]; //  2, P = SRRR.R876
+            4'h3 : round = FRAC_IN[6]; //  3, P = SRRR.RR87
+            4'h4 : round = FRAC_IN[7]; //  4, P = SRRR.RRR8
+            4'h5 : round = FRAC_IN[8]; //  5, P = SRRR.RRRR
+            4'h6 : round = 0         ; //  6, P = 0111.1111
+            4'h7 : round = 0         ; //  7, P = 0111.1111
+            4'h8 : round = 0         ; //  8, P = 0000.0000
+            4'h9 : round = 0         ; // -7, P = 0000.0001
+            4'hA : round = FRAC_IN[8]; // -6, P = SRRR.RRRR
+            4'hB : round = FRAC_IN[7]; // -5, P = SRRR.RRR8
+            4'hC : round = FRAC_IN[6]; // -4, P = SRRR.RR87
+            4'hD : round = FRAC_IN[5]; // -3, P = SRRR.R876
+            4'hE : round = FRAC_IN[4]; // -2, P = SRRR.8765
+            4'hF : round = FRAC_IN[3]; // -1, P = SRR8.7654
         endcase
     end
 
@@ -108,22 +108,22 @@ module round(
 
     always_comb begin : decode_sticky // P=[MUX4] 
         case(SCALE_IN)
-            4'h0 : sticky <= |(FRAC_IN[2:0]); //  0, P = SRR8.7654
-            4'h1 : sticky <= |(FRAC_IN[3:0]); //  1, P = SRRR.8765
-            4'h2 : sticky <= |(FRAC_IN[4:0]); //  2, P = SRRR.R876
-            4'h3 : sticky <= |(FRAC_IN[5:0]); //  3, P = SRRR.RR87
-            4'h4 : sticky <= |(FRAC_IN[6:0]); //  4, P = SRRR.RRR8
-            4'h5 : sticky <= |(FRAC_IN[7:0]); //  5, P = SRRR.RRRR
-            4'h6 : sticky <= 0              ; //  6, P = 0111.1111
-            4'h7 : sticky <= 0              ; //  7, P = 0111.1111
-            4'h8 : sticky <= 0              ; //  8, P = 0000.0000
-            4'h9 : sticky <= 0              ; // -7, P = 0000.0001
-            4'hA : sticky <= |(FRAC_IN[7:0]); // -6, P = SRRR.RRRR
-            4'hB : sticky <= |(FRAC_IN[6:0]); // -5, P = SRRR.RRR8
-            4'hC : sticky <= |(FRAC_IN[5:0]); // -4, P = SRRR.RR87
-            4'hD : sticky <= |(FRAC_IN[4:0]); // -3, P = SRRR.R876
-            4'hE : sticky <= |(FRAC_IN[3:0]); // -2, P = SRRR.8765
-            4'hF : sticky <= |(FRAC_IN[2:0]); // -1, P = SRR8.7654
+            4'h0 : sticky = |(FRAC_IN[2:0]); //  0, P = SRR8.7654
+            4'h1 : sticky = |(FRAC_IN[3:0]); //  1, P = SRRR.8765
+            4'h2 : sticky = |(FRAC_IN[4:0]); //  2, P = SRRR.R876
+            4'h3 : sticky = |(FRAC_IN[5:0]); //  3, P = SRRR.RR87
+            4'h4 : sticky = |(FRAC_IN[6:0]); //  4, P = SRRR.RRR8
+            4'h5 : sticky = |(FRAC_IN[7:0]); //  5, P = SRRR.RRRR
+            4'h6 : sticky = 0              ; //  6, P = 0111.1111
+            4'h7 : sticky = 0              ; //  7, P = 0111.1111
+            4'h8 : sticky = 0              ; //  8, P = 0000.0000
+            4'h9 : sticky = 0              ; // -7, P = 0000.0001
+            4'hA : sticky = |(FRAC_IN[7:0]); // -6, P = SRRR.RRRR
+            4'hB : sticky = |(FRAC_IN[6:0]); // -5, P = SRRR.RRR8
+            4'hC : sticky = |(FRAC_IN[5:0]); // -4, P = SRRR.RR87
+            4'hD : sticky = |(FRAC_IN[4:0]); // -3, P = SRRR.R876
+            4'hE : sticky = |(FRAC_IN[3:0]); // -2, P = SRRR.8765
+            4'hF : sticky = |(FRAC_IN[2:0]); // -1, P = SRR8.7654
         endcase
     end
 
@@ -174,22 +174,22 @@ module round(
             
             always_comb begin : gen_grs_value // P=[ADD6, MUX5] Note, [ADD6]>[MUX4, AND, OR]
                 case(SCALE_IN)
-                    4'h0 : frac_rounded <= grs_bit ? frac_sum01[6:1] : {1'b0, FRAC_IN[8:4]}; //  0, P = SRR8.7654
-                    4'h1 : frac_rounded <= grs_bit ? frac_sum02[6:1] : {1'b0, FRAC_IN[8:4]}; //  1, P = SRRR.8765
-                    4'h2 : frac_rounded <= grs_bit ? frac_sum04[6:1] : {1'b0, FRAC_IN[8:4]}; //  2, P = SRRR.R876
-                    4'h3 : frac_rounded <= grs_bit ? frac_sum08[6:1] : {1'b0, FRAC_IN[8:4]}; //  3, P = SRRR.RR87
-                    4'h4 : frac_rounded <= grs_bit ? frac_sum10[6:1] : {1'b0, FRAC_IN[8:4]}; //  4, P = SRRR.RRR8
-                    4'h5 : frac_rounded <= grs_bit ? frac_sum20[6:1] : {1'b0, FRAC_IN[8:4]}; //  5, P = SRRR.RRRR
-                    4'h6 : frac_rounded <=                             {1'b0, FRAC_IN[8:4]}; //  6, P = 0111.1111
-                    4'h7 : frac_rounded <=                             {1'b0, FRAC_IN[8:4]}; //  7, P = 0111.1111
-                    4'h8 : frac_rounded <=                             {1'b0, FRAC_IN[8:4]}; //  8, P = 0000.0000
-                    4'h9 : frac_rounded <=                             {1'b0, FRAC_IN[8:4]}; // -7, P = 0000.0001
-                    4'hA : frac_rounded <= grs_bit ? frac_sum20[6:1] : {1'b0, FRAC_IN[8:4]}; // -6, P = SRRR.RRRR
-                    4'hB : frac_rounded <= grs_bit ? frac_sum10[6:1] : {1'b0, FRAC_IN[8:4]}; // -5, P = SRRR.RRR8
-                    4'hC : frac_rounded <= grs_bit ? frac_sum08[6:1] : {1'b0, FRAC_IN[8:4]}; // -4, P = SRRR.RR87
-                    4'hD : frac_rounded <= grs_bit ? frac_sum04[6:1] : {1'b0, FRAC_IN[8:4]}; // -3, P = SRRR.R876
-                    4'hE : frac_rounded <= grs_bit ? frac_sum02[6:1] : {1'b0, FRAC_IN[8:4]}; // -2, P = SRRR.8765
-                    4'hF : frac_rounded <= grs_bit ? frac_sum01[6:1] : {1'b0, FRAC_IN[8:4]}; // -1, P = SRR8.7654
+                    4'h0 : frac_rounded = grs_bit ? frac_sum01[6:1] : {1'b0, FRAC_IN[8:4]}; //  0, P = SRR8.7654
+                    4'h1 : frac_rounded = grs_bit ? frac_sum02[6:1] : {1'b0, FRAC_IN[8:4]}; //  1, P = SRRR.8765
+                    4'h2 : frac_rounded = grs_bit ? frac_sum04[6:1] : {1'b0, FRAC_IN[8:4]}; //  2, P = SRRR.R876
+                    4'h3 : frac_rounded = grs_bit ? frac_sum08[6:1] : {1'b0, FRAC_IN[8:4]}; //  3, P = SRRR.RR87
+                    4'h4 : frac_rounded = grs_bit ? frac_sum10[6:1] : {1'b0, FRAC_IN[8:4]}; //  4, P = SRRR.RRR8
+                    4'h5 : frac_rounded = grs_bit ? frac_sum20[6:1] : {1'b0, FRAC_IN[8:4]}; //  5, P = SRRR.RRRR
+                    4'h6 : frac_rounded =                             {1'b0, FRAC_IN[8:4]}; //  6, P = 0111.1111
+                    4'h7 : frac_rounded =                             {1'b0, FRAC_IN[8:4]}; //  7, P = 0111.1111
+                    4'h8 : frac_rounded =                             {1'b0, FRAC_IN[8:4]}; //  8, P = 0000.0000
+                    4'h9 : frac_rounded =                             {1'b0, FRAC_IN[8:4]}; // -7, P = 0000.0001
+                    4'hA : frac_rounded = grs_bit ? frac_sum20[6:1] : {1'b0, FRAC_IN[8:4]}; // -6, P = SRRR.RRRR
+                    4'hB : frac_rounded = grs_bit ? frac_sum10[6:1] : {1'b0, FRAC_IN[8:4]}; // -5, P = SRRR.RRR8
+                    4'hC : frac_rounded = grs_bit ? frac_sum08[6:1] : {1'b0, FRAC_IN[8:4]}; // -4, P = SRRR.RR87
+                    4'hD : frac_rounded = grs_bit ? frac_sum04[6:1] : {1'b0, FRAC_IN[8:4]}; // -3, P = SRRR.R876
+                    4'hE : frac_rounded = grs_bit ? frac_sum02[6:1] : {1'b0, FRAC_IN[8:4]}; // -2, P = SRRR.8765
+                    4'hF : frac_rounded = grs_bit ? frac_sum01[6:1] : {1'b0, FRAC_IN[8:4]}; // -1, P = SRR8.7654
                 endcase
             end
 
@@ -209,22 +209,22 @@ module round(
 
             always_comb begin : gen_grs_value  // P=[MUX4] 
                 case(SCALE_IN)
-                    4'h0 : grs_mid <= 6'h01; //  0, P = SRR8.7654
-                    4'h1 : grs_mid <= 6'h02; //  1, P = SRRR.8765
-                    4'h2 : grs_mid <= 6'h04; //  2, P = SRRR.R876
-                    4'h3 : grs_mid <= 6'h08; //  3, P = SRRR.RR87
-                    4'h4 : grs_mid <= 6'h10; //  4, P = SRRR.RRR8
-                    4'h5 : grs_mid <= 6'h20; //  5, P = SRRR.RRRR
-                    4'h6 : grs_mid <= 6'h00; //  6, P = 0111.1111
-                    4'h7 : grs_mid <= 6'h00; //  7, P = 0111.1111
-                    4'h8 : grs_mid <= 6'h00; //  8, P = 0000.0000
-                    4'h9 : grs_mid <= 6'h00; // -7, P = 0000.0001
-                    4'hA : grs_mid <= 6'h20; // -6, P = SRRR.RRRR
-                    4'hB : grs_mid <= 6'h10; // -5, P = SRRR.RRR8
-                    4'hC : grs_mid <= 6'h08; // -4, P = SRRR.RR87
-                    4'hD : grs_mid <= 6'h04; // -3, P = SRRR.R876
-                    4'hE : grs_mid <= 6'h02; // -2, P = SRRR.8765
-                    4'hF : grs_mid <= 6'h01; // -1, P = SRR8.7654
+                    4'h0 : grs_mid = 6'h01; //  0, P = SRR8.7654
+                    4'h1 : grs_mid = 6'h02; //  1, P = SRRR.8765
+                    4'h2 : grs_mid = 6'h04; //  2, P = SRRR.R876
+                    4'h3 : grs_mid = 6'h08; //  3, P = SRRR.RR87
+                    4'h4 : grs_mid = 6'h10; //  4, P = SRRR.RRR8
+                    4'h5 : grs_mid = 6'h20; //  5, P = SRRR.RRRR
+                    4'h6 : grs_mid = 6'h00; //  6, P = 0111.1111
+                    4'h7 : grs_mid = 6'h00; //  7, P = 0111.1111
+                    4'h8 : grs_mid = 6'h00; //  8, P = 0000.0000
+                    4'h9 : grs_mid = 6'h00; // -7, P = 0000.0001
+                    4'hA : grs_mid = 6'h20; // -6, P = SRRR.RRRR
+                    4'hB : grs_mid = 6'h10; // -5, P = SRRR.RRR8
+                    4'hC : grs_mid = 6'h08; // -4, P = SRRR.RR87
+                    4'hD : grs_mid = 6'h04; // -3, P = SRRR.R876
+                    4'hE : grs_mid = 6'h02; // -2, P = SRRR.8765
+                    4'hF : grs_mid = 6'h01; // -1, P = SRR8.7654
                 endcase
             end
 
@@ -272,22 +272,22 @@ module round(
     
     always_comb begin : decode_posit // P=[ADD6, MUX5, MUX1, MUX4]
         case(scale_rounded)
-            4'h0 : posit_r <= {2'b10,      frac_rescaled[4:0]}; //  0, P = SRR4.3210
-            4'h1 : posit_r <= {3'b110,     frac_rescaled[4:1]}; //  1, P = SRRR.4321
-            4'h2 : posit_r <= {4'b111_0,   frac_rescaled[4:2]}; //  2, P = SRRR.R432
-            4'h3 : posit_r <= {5'b111_10,  frac_rescaled[4:3]}; //  3, P = SRRR.RR43
-            4'h4 : posit_r <= {6'b111_110, frac_rescaled[4  ]}; //  4, P = SRRR.RRR4
-            4'h5 : posit_r <=  7'b111_1110;
-            4'h6 : posit_r <=  7'b111_1111;
-            4'h7 : posit_r <=  7'b111_1111;
-            4'h8 : posit_r <=  7'b000_0000;
-            4'h9 : posit_r <=  7'b000_0000;
-            4'hA : posit_r <=  7'b000_0001;
-            4'hB : posit_r <= {6'b000_001, frac_rescaled[4  ]}; // -5, P = SRRR.RRR4
-            4'hC : posit_r <= {5'b000_01,  frac_rescaled[4:3]}; // -4, P = SRRR.RR43
-            4'hD : posit_r <= {4'b000_1,   frac_rescaled[4:2]}; // -3, P = SRRR.R432
-            4'hE : posit_r <= {3'b001,     frac_rescaled[4:1]}; // -2, P = SRRR.4321
-            4'hF : posit_r <= {2'b01,      frac_rescaled[4:0]}; // -1, P = SRR4.3210
+            4'h0 : posit_r = {2'b10,      frac_rescaled[4:0]}; //  0, P = SRR4.3210
+            4'h1 : posit_r = {3'b110,     frac_rescaled[4:1]}; //  1, P = SRRR.4321
+            4'h2 : posit_r = {4'b111_0,   frac_rescaled[4:2]}; //  2, P = SRRR.R432
+            4'h3 : posit_r = {5'b111_10,  frac_rescaled[4:3]}; //  3, P = SRRR.RR43
+            4'h4 : posit_r = {6'b111_110, frac_rescaled[4  ]}; //  4, P = SRRR.RRR4
+            4'h5 : posit_r =  7'b111_1110;
+            4'h6 : posit_r =  7'b111_1111;
+            4'h7 : posit_r =  7'b111_1111;
+            4'h8 : posit_r =  7'b000_0000;
+            4'h9 : posit_r =  7'b000_0000;
+            4'hA : posit_r =  7'b000_0001;
+            4'hB : posit_r = {6'b000_001, frac_rescaled[4  ]}; // -5, P = SRRR.RRR4
+            4'hC : posit_r = {5'b000_01,  frac_rescaled[4:3]}; // -4, P = SRRR.RR43
+            4'hD : posit_r = {4'b000_1,   frac_rescaled[4:2]}; // -3, P = SRRR.R432
+            4'hE : posit_r = {3'b001,     frac_rescaled[4:1]}; // -2, P = SRRR.4321
+            4'hF : posit_r = {2'b01,      frac_rescaled[4:0]}; // -1, P = SRR4.3210
         endcase
     end
     assign posit_w = {1'b0, posit_r};

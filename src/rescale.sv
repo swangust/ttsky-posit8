@@ -113,10 +113,10 @@ module rescale(
 
     always_comb begin : decode_msb0 // P=[2sCOMP, MUX1, OR4, MUX1, MUX2]
         case({msb_2, msb_1})
-            2'b00 : msb_0 <= frac_pos[4];
-            2'b01 : msb_0 <= frac_pos[6];
-            2'b10 : msb_0 <= frac_pos[8];
-            2'b11 : msb_0 <= frac_pos[10];
+            2'b00 : msb_0 = frac_pos[4];
+            2'b01 : msb_0 = frac_pos[6];
+            2'b10 : msb_0 = frac_pos[8];
+            2'b11 : msb_0 = frac_pos[10];
         endcase
     end
 
@@ -150,10 +150,10 @@ module rescale(
 
     always_comb begin : choose_sum  // P=[2sCOMP, MUX1, OR4, MUX1, MUX2]
         case ({msb_2, msb_1})
-            2'b00 : scale_sum <= scale_quarter6; // SCALE_IN - 6
-            2'b01 : scale_sum <= scale_quarter4; // SCALE_IN - 4
-            2'b10 : scale_sum <= scale_quarter2; // SCALE_IN - 2
-            2'b11 : scale_sum <= SCALE_IN[3:1];  // SCALE_IN - 0
+            2'b00 : scale_sum = scale_quarter6; // SCALE_IN - 6
+            2'b01 : scale_sum = scale_quarter4; // SCALE_IN - 4
+            2'b10 : scale_sum = scale_quarter2; // SCALE_IN - 2
+            2'b11 : scale_sum = SCALE_IN[3:1];  // SCALE_IN - 0
         endcase
     end
     

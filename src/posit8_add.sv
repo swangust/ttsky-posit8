@@ -53,13 +53,13 @@ round ro // [ADD6, MUX5, MUX1, MUX4, 2'sCOMP, MUX1]
 
 always_comb begin
     if          ((A == 8'b1000_0000) || (B == 8'b1000_0000)) begin
-        SUM   <= 8'b1000_0000;
+        SUM          = 8'b1000_0000;
     end else if ((A == 8'b0000_0000) || (B == 8'b0000_0000)) begin
-        SUM   <= B ^ A;
+        SUM          = B ^ A;
     end else if (d_decoded[9] == 1'b0) begin
-        SUM <= 0;
+        SUM          = 8'b0000_0000;
     end else begin
-        SUM <= posit_pre_fix; 
+        SUM          = posit_pre_fix; 
     end
 end
 
